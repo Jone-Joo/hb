@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — HealthBridge</title>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏥</div>
+          <span>HealthBridge</span>
+        </a>
+        <a href="index.html" class="btn btn-outline btn-sm">← Back to Home</a>
+      </div>
+    </nav>
+
+    <div class="auth-page">
+      <div class="auth-card fade-in">
+        
+        <div class="auth-logo">
+          <div class="logo-icon">🏥</div>
+          <span>HealthBridge</span>
+        </div>
+
+        
+        <div class="auth-tabs">
+          
+          <button class="auth-tab active" data-panel="login">Login</button>
+          <button class="auth-tab" data-panel="signup">Sign Up</button>
+        </div>
+
+        
+        <div class="auth-panel active" id="panel-login">
+          
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            
+            <div class="flex-between" style="margin-bottom: var(--s6)">
+              <label
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: var(--s2);
+                  font-size: 0.85rem;
+                  color: var(--text-secondary);
+                  font-weight: normal;
+                  cursor: pointer;
+                "
+              >
+                <input
+                  type="checkbox"
+                  style="width: auto; accent-color: var(--primary)"
+                />
+                Remember me
+              </label>
+              <a href="#" style="color: var(--primary); font-size: 0.85rem"
+                >Forgot Password?</a
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Sign In
+            </button>
+          </form>
+        </div>
+        
+
+        
+        <div class="auth-panel" id="panel-signup">
+          
+          <form id="signup-form">
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input
+                type="text"
+                id="signup-name"
+                name="name"
+                placeholder="Ahmed Hassan"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input
+                type="email"
+                id="signup-email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input
+                type="password"
+                id="signup-password"
+                name="password"
+                placeholder="Min. 6 characters"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Create Account
+            </button>
+          </form>
+        </div>
+        
+      </div>
+      
+    </div>
+
+    
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s6);
+}
+
+.doctor-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  padding: var(--s6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all var(--t);
+  cursor: pointer;
+}
+
+.doctor-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(34, 211, 238, 0.1);
+}
+
+
+.doctor-avatar {
+  width: 80px;
+  height: 80px;
+  background: var(--primary-glow);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin-bottom: var(--s4);
+}
+
+.doctor-card h3 {
+  font-size: 1rem;
+  margin-bottom: var(--s2);
+}
+
+
+.badge {
+  display: inline-block;
+  padding: var(--s1) var(--s3);
+  background: var(--primary-glow);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+
+.rating {
+  color: var(--warning);
+  font-size: 0.85rem;
+  margin: var(--s3) 0;
+}
+
+.doctor-card .btn {
+  margin-top: var(--s4);
+  width: 100%;
+}

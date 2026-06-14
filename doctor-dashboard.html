@@ -1,0 +1,158 @@
+<!doctype html>
+
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Panel — HealthBridge</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏥</div>
+          <span>HealthBridge</span>
+        </a>
+        <div style="display: flex; gap: 1rem; align-items: center">
+          <span id="doctor-name" style="color: var(--text-secondary)"
+            >Loading...</span
+          >
+          <button onclick="logoutUser()" class="btn btn-outline btn-sm">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    
+    <main
+      class="container"
+      style="
+        padding: calc(var(--nav-h) + 3rem) 1rem 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      "
+    >
+      
+      <div style="margin-bottom: 3rem">
+        <h1>👨‍⚕️ Doctor Panel</h1>
+        <p style="margin-top: 0.5rem">
+          View your appointments and patient information
+        </p>
+      </div>
+
+      
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem;
+          margin-bottom: 3rem;
+        "
+      >
+        <div
+          style="
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+          "
+        >
+          <div style="color: var(--text-secondary); font-size: 0.9rem">
+            Total Appointments
+          </div>
+          <div
+            style="
+              font-size: 2rem;
+              font-weight: 600;
+              color: var(--primary);
+              margin-top: 0.5rem;
+            "
+            id="total-appts"
+          >
+            0
+          </div>
+        </div>
+
+        <div
+          style="
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+          "
+        >
+          <div style="color: var(--text-secondary); font-size: 0.9rem">
+            Pending
+          </div>
+          <div
+            style="
+              font-size: 2rem;
+              font-weight: 600;
+              color: #ff9800;
+              margin-top: 0.5rem;
+            "
+            id="pending-appts"
+          >
+            0
+          </div>
+        </div>
+
+        <div
+          style="
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+          "
+        >
+          <div style="color: var(--text-secondary); font-size: 0.9rem">
+            Confirmed
+          </div>
+          <div
+            style="
+              font-size: 2rem;
+              font-weight: 600;
+              color: #4caf50;
+              margin-top: 0.5rem;
+            "
+            id="confirmed-appts"
+          >
+            0
+          </div>
+        </div>
+      </div>
+
+      
+
+      <div
+        style="
+          background: var(--bg-secondary);
+          border: 1px solid var(--border);
+          border-radius: var(--r-md);
+          overflow: hidden;
+        "
+      >
+        <div style="padding: 1.5rem; border-bottom: 1px solid var(--border)">
+          <h2 style="margin: 0">📅 Your Appointments</h2>
+        </div>
+
+        <div id="appointments-container" style="padding: 1.5rem">
+          <p style="color: var(--text-secondary); text-align: center">
+            Loading appointments...
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/doctor-dashboard.js"></script>
+  </body>
+</html>

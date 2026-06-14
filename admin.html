@@ -1,0 +1,274 @@
+<!doctype html>
+
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - HealthBridge</title>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">HB</div>
+          <span>HealthBridge Admin</span>
+        </a>
+
+        <div class="nav-actions" id="auth-links">
+          <span
+            style="color: var(--primary); font-size: 0.85rem; font-weight: 600"
+            >Admin Mode</span
+          >
+          <button class="btn btn-outline btn-sm" onclick="logoutUser()">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="sidebar-user">
+          <div
+            class="sidebar-avatar"
+            style="
+              background: rgba(34, 211, 238, 0.1);
+              border-color: rgba(34, 211, 238, 0.35);
+            "
+          >
+            AD
+          </div>
+          <h3 id="admin-name">Admin Panel</h3>
+          <p id="admin-email">admin@healthbridge.com</p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#appointments">Appointments</a>
+          <a href="#doctors">Doctors</a>
+          <a href="index.html">View Site</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <section id="overview" style="margin-bottom: var(--s10)">
+          <div
+            class="flex-between flex-wrap gap-4"
+            style="margin-bottom: var(--s6)"
+          >
+            <div>
+              <h2 style="margin-bottom: var(--s2)">Admin Overview</h2>
+              <p>Manage appointments, doctors, and daily operations.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="refreshAdminPage()">
+              Refresh
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h4 id="admin-total">0</h4>
+              <p>Total Appointments</p>
+            </div>
+            <div class="stat-card">
+              <h4 id="admin-pending">0</h4>
+              <p>Pending Requests</p>
+            </div>
+            <div class="stat-card">
+              <h4 id="admin-doctors-count">0</h4>
+              <p>Registered Doctors</p>
+            </div>
+            <div class="stat-card">
+              <h4 style="color: var(--success)">Online</h4>
+              <p>System Status</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="appointments" style="margin-bottom: var(--s12)">
+          <div class="card" style="padding: 0; overflow: hidden">
+            <div
+              class="flex-between flex-wrap gap-4"
+              style="padding: var(--s6); border-bottom: 1px solid var(--border)"
+            >
+              <div>
+                <h3 style="font-size: 1.1rem; margin-bottom: var(--s1)">
+                  Appointments
+                </h3>
+                <p style="font-size: 0.85rem">
+                  Review all patient booking requests.
+                </p>
+              </div>
+              <a href="appointments.html" class="btn btn-primary btn-sm"
+                >Book Test Appointment</a
+              >
+            </div>
+
+            <div class="table-wrap" style="border: none; border-radius: 0">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-appointments">
+                  <tr>
+                    <td
+                      colspan="6"
+                      class="text-center"
+                      style="padding: var(--s8); color: var(--text-muted)"
+                    >
+                      Loading appointments...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="doctors">
+          <div class="card" style="padding: 0; overflow: hidden">
+            <div
+              class="flex-between flex-wrap gap-4"
+              style="padding: var(--s6); border-bottom: 1px solid var(--border)"
+            >
+              <div>
+                <h3 style="font-size: 1.1rem; margin-bottom: var(--s1)">
+                  Doctors
+                </h3>
+                <p style="font-size: 0.85rem">
+                  Add and review doctor login accounts.
+                </p>
+              </div>
+              <button
+                class="btn btn-primary btn-sm"
+                onclick="toggleAddDoctorModal()"
+              >
+                Add Doctor
+              </button>
+            </div>
+
+            <div class="table-wrap" style="border: none; border-radius: 0">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-doctors">
+                  <tr>
+                    <td
+                      colspan="5"
+                      class="text-center"
+                      style="padding: var(--s8); color: var(--text-muted)"
+                    >
+                      Loading doctors...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="add-doctor-modal" class="modal-overlay">
+      <div class="modal" style="max-width: 520px; width: min(520px, 100%)">
+        <div class="flex-between" style="margin-bottom: var(--s6)">
+          <h3>Add Doctor</h3>
+          <button
+            class="btn btn-outline btn-sm"
+            type="button"
+            onclick="toggleAddDoctorModal()"
+          >
+            Close
+          </button>
+        </div>
+
+        
+        <form id="add-doctor-form">
+          <div class="form-group">
+            <label for="doctor-name">Doctor Name</label>
+            <input
+              type="text"
+              id="doctor-name"
+              placeholder="Dr. Ahmed Hassan"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="doctor-email">Email Address</label>
+            <input
+              type="email"
+              id="doctor-email"
+              placeholder="doctor@healthbridge.com"
+              required
+            />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="doctor-password">Password</label>
+              <input
+                type="password"
+                id="doctor-password"
+                placeholder="Min. 6 characters"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="doctor-specialty">Specialty</label>
+              <select id="doctor-specialty">
+                <option value="General Practice">General Practice</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Dentistry">Dentistry</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="Gynecology">Gynecology</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <button type="submit" class="btn btn-primary">Add Doctor</button>
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="toggleAddDoctorModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

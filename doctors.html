@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctors — HealthBridge</title>
+  
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/doctors.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div><span>HealthBridge</span>
+      </a>
+      <div class="nav-row">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="doctors.html" class="active">Doctors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions" id="auth-links">
+          <a href="login.html"        class="btn btn-outline btn-sm">Login</a>
+          <a href="login.html#signup" class="btn btn-primary  btn-sm">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  
+  <section class="hero hero-sm has-bg"
+    style="background-image:url('https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1600&q=80')">
+    <div class="hero-content">
+      <h1>Our Medical <span>Specialists</span></h1>
+      <p>Find the right doctor for your needs and book in seconds.</p>
+    </div>
+  </section>
+
+
+  <section style="max-width:1200px; margin:var(--s8) auto; padding:0 var(--s8)">
+
+    <div class="card" style="display:flex;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s8)">
+
+      
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search by name or specialty…"
+        style="flex:1;min-width:200px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s3) var(--s4);color:var(--text-primary);font-family:inherit;outline:none"
+      />
+
+      
+      <div class="form-group" style="margin:0;flex:0 0 auto">
+        <select id="specialty-filter">
+          <option value="all">All Specialties</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Dermatology">Dermatology</option>
+          <option value="Neurology">Neurology</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Dentistry">Dentistry</option>
+          <option value="Ophthalmology">Ophthalmology</option>
+          <option value="Gynecology">Gynecology</option>
+        </select>
+      </div>
+
+      
+      <div class="form-group" style="margin:0;flex:0 0 auto">
+        <select id="sort-filter">
+          <option value="default">Default Order</option>
+          <option value="rating-high">Highest Rated</option>
+          <option value="rating-low">Lowest Rated</option>
+          <option value="exp">Most Experienced</option>
+        </select>
+      </div>
+
+    </div>
+
+
+    <div id="doctors-list" class="doctor-grid fade-in-stagger">
+      
+      <div class="spinner"></div>
+    </div>
+
+  </section>
+
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>🏥 HealthBridge</h3>
+        <p>Connecting patients with quality healthcare services.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="appointments.html">Book Appointment</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 1234567890</p>
+        <p style="margin-top:var(--s3)">📧 support@healthbridge.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 HealthBridge. All rights reserved.</p></div>
+  </footer>
+
+  
+  <script src="js/common.js"></script>
+  <script src="js/doctors.js"></script>
+
+</body>
+</html>

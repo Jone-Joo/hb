@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments — HealthBridge</title>
+  
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div><span>HealthBridge</span>
+      </a>
+      <div class="nav-row">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions" id="auth-links">
+          <a href="login.html"        class="btn btn-outline btn-sm">Login</a>
+          <a href="login.html#signup" class="btn btn-primary  btn-sm">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="dashboard">
+
+    
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">👤</div>
+        <h3>My Account</h3>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="appointments.html" class="active">📅 Appointments</a>
+      </nav>
+    </aside>
+
+
+    
+    <main class="main-content">
+      <h2>Book an Appointment</h2>
+
+      <!-- ========================================================
+           BOOKING FORM
+      ======================================================== -->
+      
+      <form id="booking-form" style="max-width:640px">
+
+        
+        <div class="form-group">
+          <label>Department</label>
+          <select name="department" required>
+            <option value="">Select a department</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="Dentistry">Dentistry</option>
+            <option value="General Medicine">General Medicine</option>
+          </select>
+        </div>
+
+        
+        <div class="form-group">
+          <label>Doctor</label>
+          <select name="doctor" required>
+            <option value="">Select a doctor</option>
+            <option value="Dr. Ahmed Hassan">Dr. Ahmed Hassan - Cardiology</option>
+            <option value="Dr. Sarah Johnson">Dr. Sarah Johnson - Dermatology</option>
+            <option value="Dr. Fatima Nour">Dr. Fatima Nour - Pediatrics</option>
+            <option value="Dr. Karim Salah">Dr. Karim Salah - Orthopedics</option>
+            <option value="Dr. Layla Ibrahim">Dr. Layla Ibrahim - Dentistry</option>
+            <option value="Dr. Nadia Rashid">Dr. Nadia Rashid - Gynecology</option>
+          </select>
+        </div>
+
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            
+            <input type="date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select name="time" required>
+              <option value="">Select time</option>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" name="patientName" placeholder="Your full name" required />
+        </div>
+
+        
+        <div class="form-group">
+          <label>Notes (Optional)</label>
+          <textarea name="notes" placeholder="Describe your symptoms or concerns…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+
+      </form>
+
+
+      <!-- ========================================================
+           APPOINTMENT HISTORY TABLE
+      ======================================================== -->
+      <section style="margin-top:var(--s12)">
+        <h3 style="font-size:1.2rem; margin-bottom:var(--s5)">Appointment History</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointment-history">
+              
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  
+  <script src="js/common.js"></script>
+  <script src="js/appointments.js"></script>
+
+</body>
+</html>

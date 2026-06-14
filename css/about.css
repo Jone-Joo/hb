@@ -1,0 +1,33 @@
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--s5);
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  padding: var(--s6);
+  text-align: center;
+  transition: all var(--t);
+}
+
+.team-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.team-avatar {
+  font-size: 2.5rem;
+  margin-bottom: var(--s3);
+}
+
+.team-card h3 {
+  font-size: 0.9rem;
+  margin-bottom: var(--s1);
+}
+.team-card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
